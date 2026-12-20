@@ -1,0 +1,6 @@
+streamlit>=1.40
+pandas
+chess>=1.11,<2  # 2.0 changed the API (chess.svg.Arrow missing)
+google-genai>=1.30,<3  # 3.x defaults to API v1, which rejects system_instruction
+groq
+requests

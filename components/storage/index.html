@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<script>
+// Minimal two-way Streamlit component (no build step): reads/writes this site's localStorage and
+// returns the stored value to Python. Protocol: streamlit:componentReady -> streamlit:render -> setComponentValue.
+function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data), "*"); }
+var last = null;
+window.addEventListener("message", function (ev) {
+  var d = ev.data || {};
+  if (d.type !== "streamlit:render") return;
+  var a = d.args || {}, out = null;
+  try {
+    if (a.op === "set" && a.name) { localStorage.setItem(a.name, a.value || ""); out = a.value || ""; }
+    else if (a.name) { out = localStorage.getItem(a.name); }
+  } catch (e) { out = null; }
+  var tag = JSON.stringify([a.op, a.name, out]);
+  if (tag !== last) { last = tag; send("streamlit:setComponentValue", {value: out, dataType: "json"}); }
+  send("streamlit:setFrameHeight", {height: 0});
+});
+send("streamlit:componentReady", {apiVersion: 1});
+</script>
+</body></html>
