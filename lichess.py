@@ -15,7 +15,7 @@ import requests
 from metrics import count_plies
 
 API = "https://lichess.org"
-HEADERS = {"User-Agent": "Klimate Chess Analytics/1.0 (+https://github.com/oriyakli1-ui/KLIMATE)"}
+HEADERS = {"User-Agent": "KLIMATE Openings/1.0 (+https://github.com/oriyakli1-ui/klimate-openings)"}
 MIN_PLIES = 6
 SKIP_STATUS = {"created", "started", "aborted", "noStart", "unknownFinish", "cheat"}
 SPEED_TO_CLASS = {"ultraBullet": "bullet", "bullet": "bullet", "blitz": "blitz", "rapid": "rapid", "classical": "rapid"}

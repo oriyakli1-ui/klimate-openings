@@ -17,7 +17,7 @@ from openings import parse_eco_url
 
 # Chess.com asks for a recognisable User-Agent with a way to reach the developer.
 USER_AGENT_HEADER: Dict[str, str] = {
-    "User-Agent": "Klimate Chess Analytics/1.0 (+https://github.com/oriyakli1-ui/KLIMATE)"
+    "User-Agent": "KLIMATE Openings/1.0 (+https://github.com/oriyakli1-ui/klimate-openings)"
 }
 
 # Finished months never change, so they are cached on disk and fetched only once.
@@ -330,13 +330,3 @@ def fetch_games(
 def fetch_player_games(username: str, max_games: int = 200, months: int = 3, platform: str = "chesscom") -> pd.DataFrame:
     """Cached ``fetch_games`` for callers that do not need progress reporting."""
     return fetch_games(username, max_games, months, platform=platform)
-
-
-if __name__ == "__main__":
-    # Simple manual test for the data pipeline.
-    sample_username = "oriyakli1"
-    try:
-        games_df = fetch_player_games(sample_username, max_games=50)
-        print(f"Fetched games DataFrame shape for '{sample_username}': {games_df.shape}")
-    except ChessComAPIError as exc:
-        print(f"Failed to fetch games for '{sample_username}': {exc}")
